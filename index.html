@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GVT Terrain Palette</title>
+<style>
+  :root{ --bg:#14160f; --panel:#1e2217; --panel2:#262b1c; --ink:#edeadf; --dim:#9aa387;
+         --line:#3a4030; --accent:#7fa35c; --tan:#c9924a; --blue:#4a7db0; --badge:#3a4a2e; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font:400 15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; }
+  header{ padding:28px 20px 12px; max-width:1200px; margin:0 auto; }
+  h1{ margin:0 0 4px; font-size:1.7rem; letter-spacing:.5px; }
+  .sub{ color:var(--dim); font-size:.95rem; max-width:720px; }
+  .legend{ color:var(--dim); font-size:.85rem; margin-top:10px; }
+  .legend code{ background:var(--badge); color:#eee; padding:1px 6px; border-radius:4px; }
+  main{ max-width:1200px; margin:0 auto; padding:8px 16px 48px; }
+  h2{ font-size:1.05rem; color:var(--accent); border-bottom:1px solid var(--line); padding:18px 0 6px; margin:22px 0 14px; letter-spacing:.6px; text-transform:uppercase; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .card img{ width:100%; display:block; background:#b7cda0; aspect-ratio:1280/392; object-fit:cover; }
+  .body{ padding:12px 14px 14px; }
+  .name{ font-weight:700; font-size:1.05rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .code{ background:var(--badge); color:#eee; font:700 12px/1.4 ui-monospace,monospace; padding:2px 8px; border-radius:5px; }
+  .code.auto{ background:#3a3f33; color:var(--dim); }
+  .desc{ color:var(--dim); font-size:.9rem; margin-top:6px; }
+  footer{ max-width:1200px; margin:0 auto; padding:20px; color:var(--dim); font-size:.82rem; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Green vs. Tan — Battlefield Terrain & Obstacles</h1>
+  <div class="sub">Every terrain feature and obstacle you can place on a battle field, for designing levels 201&ndash;300. The code badge is what you drop into the level plan (<code>&lt;lvl&gt; &lt;CODE&gt;|&lt;NAME&gt;|&lt;enemies&gt;</code>); <span style="color:var(--dim)">auto</span> features are added by the terrain generator.</div>
+  <div class="legend">Shots are from the live build in placement phase. Riflemen are always present in every level on top of the terrain shown here.</div>
+</header>
+<main>
+  <h2>Ground</h2>
+  <div class="grid">
+    <div class="card"><img src="img/field.png" alt="Open field"><div class="body"><div class="name">Open Field <span class="code">F</span></div><div class="desc">Flat grass. Units deploy anywhere that isn't blocked. The default battlefield.</div></div></div>
+    <div class="card"><img src="img/mud.png" alt="Muddy ground"><div class="body"><div class="name">Muddy Ground <span class="code">M</span></div><div class="desc">A muddy field that slows units crossing it. Good for stalling a push.</div></div></div>
+  </div>
+
+  <h2>Water</h2>
+  <div class="grid">
+    <div class="card"><img src="img/river1.png" alt="River with one bridge"><div class="body"><div class="name">River &mdash; One Bridge <span class="code">R</span></div><div class="desc">A river splits the field. Nothing crosses the water, so everyone funnels over the single bridge, a natural choke point.</div></div></div>
+    <div class="card"><img src="img/river2.png" alt="River with two bridges"><div class="body"><div class="name">River &mdash; Two Bridges <span class="code">R2</span></div><div class="desc">Two crossing points over the river, so the attack can split its approach. Also the finale layout.</div></div></div>
+    <div class="card"><img src="img/ponds.png" alt="Ponds"><div class="body"><div class="name">Ponds <span class="code auto">auto</span></div><div class="desc">Small water pools scattered on the field. Units can't be placed on them. Added by the generator, often on muddy levels.</div></div></div>
+  </div>
+
+  <h2>Pits</h2>
+  <div class="grid">
+    <div class="card"><img src="img/pit_empty.png" alt="Empty pit"><div class="body"><div class="name">Empty Pit <span class="code">Pn</span></div><div class="desc">An open hole in the ground, unoccupied. Shapes the lane without favouring either side.</div></div></div>
+    <div class="card"><img src="img/pit_tan.png" alt="Tan-held pit"><div class="body"><div class="name">Tan-Held Pit <span class="code">P</span></div><div class="desc">A dug-in position the enemy holds. Makes the tan side harder to clear.</div></div></div>
+    <div class="card"><img src="img/pit_yours.png" alt="Your pit"><div class="body"><div class="name">Your Pit <span class="code">Py</span></div><div class="desc">A dug-in spot on your side, cover for your own units.</div></div></div>
+    <div class="card"><img src="img/pit_air.png" alt="Pit with air lane"><div class="body"><div class="name">Pit + Air Lane <span class="code">Pa</span></div><div class="desc">A pit paired with an air approach, so the fight comes from the ground and the sky at once.</div></div></div>
+    <div class="card"><img src="img/pit_air2.png" alt="Two air pits"><div class="body"><div class="name">Two Air Pits <span class="code">Paa</span></div><div class="desc">Two air-threat pits, heavier pressure from above.</div></div></div>
+    <div class="card"><img src="img/pit_combo.png" alt="Pit combo"><div class="body"><div class="name">Pit Combo <span class="code">Pty</span></div><div class="desc">One tan pit and one of yours, a contested, dug-in lane.</div></div></div>
+    <div class="card"><img src="img/pit_triple.png" alt="Triple pit"><div class="body"><div class="name">Triple Pit <span class="code">P3</span></div><div class="desc">Three holes across the field, a heavily fortified stage. Used near the finale.</div></div></div>
+  </div>
+
+  <h2>Obstacles &amp; Hazards</h2>
+  <div class="grid">
+    <div class="card"><img src="img/rocks.png" alt="Crates and rocks"><div class="body"><div class="name">Crates &amp; Rocks <span class="code auto">auto</span></div><div class="desc">Scattered wooden crates and boulders that block unit placement. The generator sprinkles these on many levels to break up the field.</div></div></div>
+    <div class="card"><img src="img/balls.png" alt="Rolling ball hazard on a river level"><div class="body"><div class="name">Rolling Ball <span class="code auto">hazard</span></div><div class="desc">A moving hazard that rolls back and forth across the lane and can crush units caught under it. Appears on some river levels (shown here). Best seen in motion.</div></div></div>
+  </div>
+</main>
+<footer>GVT battlefield terrain reference &middot; unlisted internal tool &middot; captured from the live build.</footer>
+</body>
+</html>
